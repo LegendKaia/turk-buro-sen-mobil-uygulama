@@ -3,7 +3,7 @@ import {ScrollView, StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Button, Card, HelperText, Text, TextInput} from 'react-native-paper';
 
-export default function AuthScreen({register, onSwitch}) {
+export default function AuthScreen({register, onSwitch, onSuccess}) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,7 +24,8 @@ export default function AuthScreen({register, onSwitch}) {
       error = 'Şifreler eşleşmiyor.';
     }
     setValid(!error);
-    setMessage(error || 'Form doğrulandı. Bu bir arayüz demosudur.');
+    setMessage(error);
+    if (!error) onSuccess({name: name.trim(), email: email.trim()});
   }
 
   return (
@@ -69,3 +70,4 @@ const styles = StyleSheet.create({
   card: {backgroundColor: '#FFFFFF', borderColor: '#D6E0EB'},
   fields: {gap: 12},
 });
+
