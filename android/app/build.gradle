@@ -77,6 +77,16 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
+    def localAppData = System.getenv("LOCALAPPDATA")
+    if (localAppData) {
+        def checkoutId = Integer.toHexString(rootProject.projectDir.absolutePath.hashCode())
+        externalNativeBuild {
+            cmake {
+                buildStagingDirectory new File(localAppData, "rn-cxx/${checkoutId}")
+            }
+        }
+    }
+
     namespace "com.ilkuygulamam"
     defaultConfig {
         applicationId "com.ilkuygulamam"
