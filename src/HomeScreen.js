@@ -2,10 +2,11 @@ import React, {useState} from 'react';
 import {ScrollView, StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {Button, Card, Text} from 'react-native-paper';
+import Announcements from './Announcements';
 
 const sections = {
   home: {title: 'Ana sayfa', description: 'Haberleri ve eğitimleri buradan takip edebilirsin.'},
-  news: {title: 'Haberler ve duyurular', description: 'Henüz yayınlanmış bir duyuru yok.'},
+  news: {title: 'Haberler ve duyurular'},
   education: {title: 'Eğitimler', description: 'Henüz yayınlanmış bir eğitim yok.'},
   profile: {title: 'Profil', description: 'Bu bilgiler yalnızca mevcut demo oturumu içindir.'},
 };
@@ -15,17 +16,21 @@ export default function HomeScreen({user, onLogout}) {
   const current = sections[section];
   return (
     <SafeAreaView style={styles.screen}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={styles.brand}>TÜRK BÜRO-SEN</Text>
         <Text variant="headlineMedium" style={styles.heading}>{current.title}</Text>
         <Text style={styles.notice}>Demo: Giriş ve kayıt henüz gerçek bir hesaba bağlı değildir.</Text>
-        <Card mode="outlined" style={styles.card}>
-          <Card.Content style={styles.cardContent}>
-            {section === 'home' && <Text variant="titleMedium">Hoş geldin{user.name ? `, ${user.name}` : ''}!</Text>}
-            <Text>{current.description}</Text>
-            {section === 'profile' && <Text>E-posta: {user.email}</Text>}
-          </Card.Content>
-        </Card>
+        {section === 'news' ? (
+          <Announcements />
+        ) : (
+          <Card mode="outlined" style={styles.card}>
+            <Card.Content style={styles.cardContent}>
+              {section === 'home' && <Text variant="titleMedium">Hoş geldin{user.name ? `, ${user.name}` : ''}!</Text>}
+              <Text>{current.description}</Text>
+              {section === 'profile' && <Text>E-posta: {user.email}</Text>}
+            </Card.Content>
+          </Card>
+        )}
         <Button mode={section === 'home' ? 'contained' : 'outlined'} onPress={() => setSection('home')}>Ana sayfa</Button>
         <Button mode={section === 'news' ? 'contained' : 'outlined'} onPress={() => setSection('news')}>Haberler ve duyurular</Button>
         <Button mode={section === 'education' ? 'contained' : 'outlined'} onPress={() => setSection('education')}>Eğitimler</Button>
